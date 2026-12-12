@@ -1,0 +1,57 @@
+extends ../layouts/account.pug  
+
+block main 
+    .from-account 
+        h2.inner-title Tài khoản đã được khởi tạo 
+        p.inner-desc Vui lòng chờ phê duyệt của quản trị viên
+
+        .inner-more 
+            span Đã được phê duyệt 
+            a(href=`/${pathAdmin}/account/login`) Đăng Nhập  
+    style.
+        .from-account {
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 40px 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .inner-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 16px;
+            }
+
+        .inner-desc {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            }
+
+        .inner-more {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            }
+
+        .inner-more span {
+            color: #9fa1a0ff;
+            font-weight: 500;
+            }
+
+        .inner-more a {
+            text-decoration: underline;
+            color: #3498db;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            }
+
+        .inner-more a:hover {
+            color: #1e87f0;
+            }

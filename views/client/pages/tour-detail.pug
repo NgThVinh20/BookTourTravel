@@ -1,0 +1,147 @@
+extends ../layouts/default.pug 
+include ../mixins/Breadcrumb.pug
+
+block main
+  //Breadcrumb
+  +Breadcrumb(breadcrumb)
+  //End Breadcrumb
+  
+  // Section 10
+  .section-10
+    .container
+      .inner-wrap
+        .inner-left
+          .box-images
+            .inner-images-main
+              .swiper.swiper-box-images-main
+                .swiper-wrapper
+                  each image in tourDetail.images
+                    .swiper-slide
+                      .inner-image
+                        img(
+                          alt="" 
+                          src=image
+                          )
+            .inner-images-thumb
+              .swiper.swiper-box-images-thumb
+                .swiper-wrapper
+                  each image in tourDetail.images
+                    .swiper-slide
+                      .inner-image
+                        img(
+                          alt="" 
+                          src=image
+                          )
+          .box-tour-info
+            .inner-title Thông Tin Tour
+            .inner-content !{tourDetail.information}
+            .inner-read-more
+              button.button-outline Xem tất cả
+          .box-tour-schedule
+            .inner-title-main Lịch Trình Tour
+            .inner-list
+              each item of tourDetail.schedules
+                .inner-item
+                  .inner-title !{item.title}
+                  .inner-content !{item.description}
+        .inner-right
+          .box-tour-detail
+            .inner-title-main Chuyến Đi Của Bạn
+            .inner-product
+              .inner-image
+                img(
+                  alt="" 
+                  src=tourDetail.avatar
+                  )
+              .inner-info
+                .inner-title #{tourDetail.name} | 6N5D
+                .inner-rating
+                  .inner-stars
+                    i.fa-solid.fa-star
+                    i.fa-solid.fa-star
+                    i.fa-solid.fa-star
+                    i.fa-solid.fa-star
+                    i.fa-solid.fa-star
+                  .inner-number 500 lượt đánh giá
+            .inner-meta
+              .inner-item
+                i.fa-solid.fa-ticket-simple
+                span Mã Tour:
+                span.inner-highlight 28T00001
+              .inner-item
+                i.fa-solid.fa-calendar-days
+                span Thời Gian:
+                span.inner-highlight #{tourDetail.time}
+              .inner-item
+                i.fa-solid.fa-truck-plane
+                span Phương Tiện:
+                span.inner-highlight #{tourDetail.vehicle}
+              .inner-item
+                i.fa-solid.fa-calendar-days
+                span Ngày Khởi Hành:
+                span.inner-highlight #{tourDetail.departureDateFormat}
+            .inner-form
+              label.inner-label Khởi Hành Tại:
+              select(name = "locationForm")
+                each item of tourDetail.locationsDetail
+                  option(value=item.id) #{item.name}
+            .inner-quantity
+              label.inner-label Số Lượng Hành Khách
+              .inner-list
+                .inner-item
+                  .inner-item-label Người lớn:
+                  .inner-item-input
+                    input(
+                      value=tourDetail.stockAdult > 0 ? "1" : "0"
+                      min="0"
+                      max = tourDetail.stockAdult
+                      type="number"
+                      input-quantity = "stockAdult"
+                      data-price = tourDetail.priceNewAdult
+                      )
+                  .inner-item-price
+                    span(label-quantity = "stockAdult") #{tourDetail.stockAdult > 0 ? "1" : "0"}
+                    span x
+                    span.inner-highlight #{tourDetail.priceNewAdult.toLocaleString("vi-VN")}
+                .inner-item
+                  .inner-item-label Trẻ em:
+                  .inner-item-input
+                    input(
+                      value="0" 
+                      min="0" 
+                      max = tourDetail.stockChildren
+                      type="number"
+                      input-quantity = "stockChildren"
+                      data-price = tourDetail.priceNewChildren
+                      )
+                  .inner-item-price
+                    span(label-quantity = "stockChildren") 0
+                    span x
+                    span.inner-highlight #{tourDetail.priceNewChildren.toLocaleString("vi-VN")}
+                .inner-item
+                  .inner-item-label Em bé:
+                  .inner-item-input
+                    input(
+                      value="0" 
+                      min="0" 
+                      max = tourDetail.stockBaby
+                      type="number"
+                      input-quantity = "stockBaby"
+                      data-price = tourDetail.priceNewBaby
+                      )
+                  .inner-item-price
+                    span(label-quantity = "stockBaby") 0
+                    span x
+                    span.inner-highlight #{tourDetail.priceNewBaby.toLocaleString("vi-VN")}
+            .inner-total
+              .inner-total-label Tổng cộng:
+              .inner-total-price
+                span(totalPrice) #{tourDetail.stockAdult > 0 ? tourDetail.priceNewAdult.toLocaleString("vi-VN") : "0"}
+                  | đ
+            button.inner-button-add-cart(
+              button-add-cart
+              tour-id = tourDetail.id
+              data-departure-date = tourDetail.departureDate
+              ) Thêm Vào Giỏ Hàng
+
+  // End Section 10

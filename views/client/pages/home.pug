@@ -1,0 +1,205 @@
+extends ../layouts/default.pug
+include ../mixins/product.pug
+
+block main
+  // Section 1
+  .section-1
+    .container
+      .inner-wrap(
+          data-aos-duration="1500" 
+          data-aos="fade-up"
+          )
+        h1.inner-title
+          | Du lịch Châu Á - Khám phá Mỹ, Úc, Âu
+          br
+          | Đi nơi đâu bạn muốn
+        p.inner-desc Đặt tour dễ dàng – Trải nghiệm đẳng cấp – Khám phá thế giới theo cách của bạn
+        form.inner-form(form-search)
+          .inner-box.inner-address
+            .inner-input-group
+              img.inner-icon(src="/assets/images/icon-address.svg") 
+              input.inner-input(
+                placeholder="Bạn muốn đi đâu?" 
+                type="text"
+                id="nameTour"
+                )
+              i.fa-solid.fa-angle-down.inner-down
+            .inner-suggest
+              .inner-suggest-title
+                i.fa-solid.fa-location-dot
+                | Địa Điểm Hot
+              .inner-suggest-list
+                .inner-item
+                  .inner-item-image
+                    img(
+                      alt="" 
+                      src="/assets/images/product-1.jpg"
+                      )
+                  .inner-item-content
+                    .inner-item-title Nhật Bản
+                    .inner-item-desc 50 tours
+                .inner-item
+                  .inner-item-image
+                    img(
+                      alt="" 
+                      src="/assets/images/product-2.jpg"
+                      )
+                  .inner-item-content
+                    .inner-item-title Phú Quốc
+                    .inner-item-desc 50 tours
+                .inner-item
+                  .inner-item-image
+                    img(
+                      alt="" 
+                      src="/assets/images/product-3.jpg"
+                      )
+                  .inner-item-content
+                    .inner-item-title Singapore
+                    .inner-item-desc 50 tours
+          .inner-box.inner-user
+            .inner-input-group
+              img.inner-icon(src="/assets/images/icon-user.svg")
+              input.inner-input(
+                placeholder="Số lượng" 
+                type="text"
+                )
+              i.fa-solid.fa-angle-down.inner-down
+            .inner-quantity
+              .inner-item
+                .inner-label Người lớn
+                .inner-count
+                  span.inner-down -
+                  span.inner-number(stockAdult) 1
+                  span.inner-up +
+              .inner-item
+                .inner-label Trẻ em
+                .inner-count
+                  span.inner-down -
+                  span.inner-number(stockChildren) 0
+                  span.inner-up +
+              .inner-item
+                .inner-label Em bé
+                .inner-count
+                  span.inner-down -
+                  span.inner-number(stockBaby) 0
+                  span.inner-up +
+          .inner-box.inner-calendar
+            .inner-input-group
+              img.inner-icon(src="/assets/images/icon-calendar.svg")
+              input.inner-input(type="date" name="departureDate")
+          button.inner-button(type="submit")
+            i.fa-solid.fa-magnifying-glass
+            | Tìm Kiếm
+  // End Section 1
+  // Section 2
+  .section-2(data-aos="fade-up" data-aos-duration="1500")
+    .container
+      .inner-wrap
+        .inner-info
+          h2.inner-title
+            | ƯU ĐÃI 2025
+            br
+            | TOUR GIỜ CHÓT
+          .inner-clock-title Kết thúc sau
+          .inner-clock-number(clock-expire="2025-12-31T15:00:00")
+            span.inner-item
+              .inner-number 00
+              .inner-label Ngày
+            span.inner-item
+              .inner-number 00
+              .inner-label Giờ
+            span.inner-item
+              .inner-number 00
+              .inner-label Phút
+            span.inner-item
+              .inner-number 00
+              .inner-label Giây
+          .inner-discount-title GIẢM ĐẾN
+          .inner-discount-price
+            | 990.000
+            span.inner-unit đ
+        .inner-list
+          .swiper.swiper-section-2
+            .swiper-wrapper
+              each item in tourListSection2
+                .swiper-slide
+                  // Product Item
+                  +product-item(item)
+                  // End Product Item
+  // End Section 2
+  // Section 3
+  .section-3
+    .container(data-aos="fade-up" data-aos-duration="1500" )
+      h2.box-title Khuyến Mại Bùng Nổ - Đánh Tan Nóng Bức
+      .swiper.swiper-section-3
+        .swiper-wrapper
+          .swiper-slide
+            .inner-item
+              a(href="http://localhost:2000/tour/detail/tour-dao-nam-du")
+                img(
+                  alt="" 
+                  src="/assets/images/banner-1.png"
+                  )
+          .swiper-slide
+            .inner-item
+              a(href="http://localhost:2000/category/tour-nuoc-ngoai")
+                img(
+                  alt="" 
+                  src="/assets/images/banner-2.png"
+                  )
+          .swiper-slide
+            .inner-item
+              a(href="http://localhost:2000/category/tour-chau-au")
+                img(
+                  alt="" 
+                  src="/assets/images/banner-3.png"
+                  )
+        .swiper-pagination
+  // End Section 3
+  // Section 4
+  .section-4
+    .container(data-aos="fade-up" data-aos-duration="1500")
+      h2.box-title #{CategorySection4 ? CategorySection4.name : 'Tour Trong Nước'}
+      .inner-wrap
+        each item in tourListSection4
+          // Product Item
+          +product-item(item)
+          // End Product Item
+      .inner-button
+        a.button-outline(href=`/category/${CategorySection4 ? CategorySection4.slug : ''}`) Xem tất cả
+  // End Section 4
+  // Section 5
+  .section-5(data-aos="fade-up" data-aos-duration="1500" )
+    .container
+      .inner-image
+        a(href="/tour/detail/tour-dao-nam-du")
+          img(
+            alt="" 
+            src="/assets/images/banner-4.png"
+            )
+  // End Section 5
+  // Section 6
+  .section-4
+    .container(data-aos="fade-up" data-aos-duration="1500")
+      h2.box-title #{CategorySection4N ? CategorySection4N.name : 'Tour Nước Ngoài'}
+      .inner-wrap
+        each item in tourListSection4N
+          // Product Item
+          +product-item(item)
+          // End Product Item
+      .inner-button
+        a.button-outline(href=`/category/${CategorySection4N ? CategorySection4N.slug : ''}`) Xem tất cả
+  // End Section 6
+  // Section 7
+  .section-5(data-aos="fade-up" data-aos-duration="1500" )
+    .container
+      .inner-image
+        a(href="tour/detail/phap-thuy-sy-y")
+          img(
+            alt="" 
+            src="/assets/images/banner-5.png"
+            )
+  // End Section 7
+  // Section 8
+  
+  // End Section 8

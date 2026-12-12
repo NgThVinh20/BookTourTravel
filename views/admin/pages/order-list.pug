@@ -1,0 +1,123 @@
+extends ../layouts/default.pug
+
+block main
+  if (permissions.includes("order-view"))
+    h1.box-title Quản lý đơn hàng
+
+    //- Section 4
+    .section-4
+      .inner-wrap
+        .inner-item.inner-label
+          <i class="fa-solid fa-filter"></i> Bộ lọc
+        .inner-item
+          select(filter-status)
+            option(value="") Trạng thái
+            each status in statusList
+              option(value=`${status.value}`) #{status.label} 
+        .inner-item.inner-date
+          input(type="date" filter-start-date)
+          span -
+          input(type="date" filter-end-date)
+        .inner-item
+          select(filter-payment-method)
+            option(value="") Phương thức thanh toán
+            each method in paymentMethodList
+              option(value=`${method.value}`) #{method.label} 
+        .inner-item
+          select(filter-payment-status)
+            option(value="") Trạng thái thanh toán
+            each status in paymentStatusList
+              option(value=`${status.value}`) #{status.label} 
+        .inner-item.inner-reset(filter-reset)
+          <i class="fa-solid fa-rotate-left"></i> Xóa bộ lọc
+    //- End Section 4
+
+    //- Section 5
+    .section-5
+      .inner-wrap
+        .inner-change-status(change-multi data-api = `/${pathAdmin}/order/change-multi`)
+          .inner-item
+            select
+              option(value="") -- Hành động --
+                if (permissions.includes("tour-edit"))
+                  option(value="confirm") Xác nhận
+                  option(value="cancel") Hủy
+                  option(value="done") Hoàn thành
+                if (permissions.includes("order-delete"))
+                  option(value="delete") Xóa
+          .inner-item
+            button Áp dụng
+        .inner-search
+          <i class="fa-solid fa-magnifying-glass"></i>
+          input(type="text" placeholder="Tìm kiếm" search)
+
+    //- End Section 5
+
+    //- Section 6
+    .section-6
+      .table-2
+        table
+          thead
+            tr
+              th(class="inner-center")
+                input(type="checkbox" class="inner-check" check-all)
+              th Mã
+              th Thông tin khách
+              th Danh sách tour
+              th Thanh toán
+              th Trạng thái
+              th(class="inner-center") Ngày đặt
+              th Hành động
+          tbody
+            each orderDetail in orderList
+              tr
+                td(class="inner-center")
+                  input(type="checkbox" class="inner-check" check-item = orderDetail.id)
+                td
+                  .inner-code #{orderDetail.code}
+                td
+                  div Họ tên: #{orderDetail.fullName}
+                  div SĐT: #{orderDetail.phone}
+                  div Ghi chú: #{orderDetail.note}
+                td 
+                  each item in orderDetail.items 
+                    .inner-item
+                      .inner-image
+                        img(src=item.avatar alt="Tour Hạ Long")
+                      .inner-content
+                        .inner-name #{item.name}
+                        .inner-quantity Người lớn: #{item.quantityAdult} x #{item.priceNewAdult.toLocaleString("vi-VN")} đ
+                        .inner-quantity Trẻ em: #{item.quantityChildren} x#{item.priceNewChildren.toLocaleString("vi-VN")} đ
+                        .inner-quantity Em bé: #{item.quanityBaby} x #{item.priceNewBaby.toLocaleString("vi-VN")}
+                td
+                  div Tạm tính: #{orderDetail.subTotal.toLocaleString("vi-VN")} đ
+                  div Giảm: #{orderDetail.discount.toLocaleString("vi-VN")}
+                  //- div Mã giảm: TOURMUAHE2024
+                  div Thanh toán: #{orderDetail.total.toLocaleString("vi-VN")}
+                  div PTTT: #{orderDetail.paymentMethodName}
+                  div TTTT: #{orderDetail.paymentStatusName}
+                td
+                  div(class=`badge badge-${orderDetail.statusInfo.color}`) #{orderDetail.statusInfo.label}
+                td(class="inner-center")
+                  div #{orderDetail.createdAtTime}
+                  div #{orderDetail.createdAtDate}
+                td
+                  .inner-buttons
+                    if (permissions.includes("order-edit"))
+                      a(class="inner-edit"
+                      href =`/${pathAdmin}/order/edit/${orderDetail.id}`
+                      ) <i class="fa-regular fa-pen-to-square"></i>
+                    if (permissions.includes("order-delete"))
+                       button(class="inner-delete"
+                        button-destroy
+                        data-api = `/${pathAdmin}/order/delete/${orderDetail.id}`
+                      ) <i class="fa-regular fa-trash-can"></i>
+    //- End Section 6
+
+    //- Section 7
+    .section-7
+      span(class="inner-label") Hiển thị #{pageNation.skip +1} - #{pageNation.skip + orderList.length} của #{pageNation.totalRecord}
+      select(class="inner-pagination" box-pagination)
+        - for (let i = 1 ; i <= pageNation.totalPage ; i++) 
+          option(value = i) Trang #{i}
+    //- End Section 7

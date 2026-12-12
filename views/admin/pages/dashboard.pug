@@ -1,0 +1,94 @@
+extends ../layouts/default.pug
+
+
+block main
+  if (permissions.includes("dashboard-view"))
+    h1.box-title Tổng quan
+
+    //- Section 1
+    .section-1
+      //- .inner-item
+      //-   .inner-icon
+      //-     img(src="/admin/assets/images/section-1-icon-1.svg")
+      //-   .inner-content
+      //-     .inner-title Người dùng
+      //-     .inner-number 1.200
+      .inner-item
+        .inner-icon
+          img(src="/admin/assets/images/section-1-icon-1.svg")
+        .inner-content
+          .inner-title Quản trị viên
+          .inner-number  #{overview.totalAdmin.toLocaleString("vi-VN")}
+      .inner-item
+        .inner-icon
+          img(src="/admin/assets/images/section-1-icon-2.svg")
+        .inner-content
+          .inner-title Đơn hàng
+          .inner-number #{overview.totalOrder.toLocaleString("vi-VN")}
+      .inner-item
+        .inner-icon
+          img(src="/admin/assets/images/section-1-icon-3.svg")
+        .inner-content
+          .inner-title Doanh thu
+          .inner-number #{overview.totalRevenue.toLocaleString("vi-VN")}
+    //- End Section 1
+
+    //- Section 2
+    .section-2
+      .inner-head
+        h2.inner-title Biểu đồ doanh thu
+        .inner-filter
+          input(
+            type="month"
+            name=""
+            filter-month
+          )
+      .inner-chart
+        canvas(id="revenue-chart")
+    //- End Section 2
+
+    //- Section 3
+    .section-3
+      h2.inner-title Đơn hàng mới
+      .table-1
+        table
+          thead
+            tr
+              th Mã
+              th Thông tin khách
+              th Danh sách tour
+              th Thanh toán
+              th Trạng thái
+              th.inner-text-right Ngày đặt
+          tbody
+            each item in newOrder
+              tr
+                td
+                  .inner-code #{item.code}
+                td
+                  .inner-text #{item.fullName}
+                  .inner-text SĐT: #{item.phone}
+                  .inner-text Ghi chú: #{item.note}
+                td
+                  each tour in item.items
+                    .inner-item
+                      .inner-image
+                        img(src=tour.avatar alt=tourName)
+                      .inner-content
+                        .inner-name #{tour.tourName}
+                        .inner-quantity Người lớn: #{tour.quantityAdult} x #{tour.priceNewAdult.toLocaleString("vi-VN")}đ
+                        .inner-quantity Trẻ em: #{tour.quantityChildren} x #{tour.priceNewChildren.toLocaleString("vi-VN")}đ
+                        .inner-quantity Em bé: #{tour.quantityBaby} x #{tour.priceNewBaby.toLocaleString("vi-VN")}đ
+                td
+                  .inner-text Tổng tiền: #{item.subTotal.toLocaleString("vi-VN")}đ
+                  .inner-text Giảm: #{item.discount.toLocaleString("vi-VN")}đ
+                  .inner-text Thanh toán: #{item.total.toLocaleString("vi-VN")}đ
+                  .inner-text PTTT: #{item.paymentMethod}
+                  .inner-text TTTT: #{item.paymentStatus}
+                td
+                  .badge.badge-orange Khởi tạo
+                td.inner-text-right
+                  .inner-text #{item.createdAthour}
+                  .inner-text #{item.createdAtDay}
+    //- End Section 3
+    
